@@ -1,0 +1,2630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Commerce Revenue & Merchandise Audit: Board Briefing & Product Strategy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --obsidian: #0B0F17;
+      --obsidian-card: #131A26;
+      --obsidian-elevated: #1A2333;
+      --obsidian-border: rgba(197, 155, 39, 0.30);
+      --alabaster: #FAF9F6;
+      --card-white: #FFFFFF;
+      --border-light: #E5E2DC;
+      --ink: #131822;
+      --slate: #525B6C;
+      --slate-muted: #848D9E;
+      --gold: #C59B27;
+      --gold-bright: #DFB743;
+      --gold-soft: rgba(197, 155, 39, 0.12);
+      --emerald: #0D7A5F;
+      --emerald-soft: rgba(13, 122, 95, 0.11);
+      --sapphire: #1E4E8C;
+      --sapphire-soft: rgba(30, 78, 140, 0.11);
+      --crimson: #B83A3A;
+      --crimson-soft: rgba(184, 58, 58, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #06080D;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      overflow: hidden;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Viewport Stage */
+    .viewport {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 12px;
+    }
+
+    /* 1280x720 Logical 16:9 Canvas */
+    .stage-wrapper {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      transform-origin: center center;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 32px 80px -16px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.09);
+      background: var(--alabaster);
+    }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      padding: 40px 58px 30px 58px;
+      background: var(--alabaster);
+      color: var(--ink);
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      position: absolute;
+      inset: 0;
+      animation: slideFade 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    .slide.dark-theme {
+      background:
+        radial-gradient(circle at 88% 12%, rgba(197, 155, 39, 0.14) 0%, transparent 44%),
+        radial-gradient(circle at 12% 90%, rgba(13, 122, 95, 0.13) 0%, transparent 44%),
+        var(--obsidian);
+      color: #F8FAFC;
+    }
+
+    @keyframes slideFade {
+      from { opacity: 0.35; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Header & Typography */
+    .slide-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--gold);
+    }
+
+    .dark-theme .eyebrow {
+      color: var(--gold-bright);
+    }
+
+    .dark-theme .eyebrow::before {
+      background: var(--gold-bright);
+    }
+
+    h1.cover-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 54px;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      max-width: 960px;
+    }
+
+    h2.slide-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 33px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .dark-theme h2.slide-title {
+      color: #FFFFFF;
+    }
+
+    /* Segmented Pill Controls */
+    .segmented-group {
+      display: inline-flex;
+      background: #ECE9E2;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--slate);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .seg-btn.active {
+      background: var(--card-white);
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(19, 24, 34, 0.08);
+    }
+
+    /* Footer */
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--slate-muted);
+      border-top: 1px solid var(--border-light);
+      padding-top: 10px;
+    }
+
+    .dark-theme .slide-footer {
+      color: rgba(203, 213, 225, 0.55);
+      border-top-color: rgba(255, 255, 255, 0.1);
+    }
+
+    /* =========================================================
+       SLIDE 1: COVER
+    ========================================================= */
+    .cover-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .cover-subtitle {
+      font-size: 18px;
+      color: #CBD5E1;
+      margin-top: 14px;
+      max-width: 780px;
+      line-height: 1.45;
+    }
+
+    .begin-btn {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
+      color: #0B0F17;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 24px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 28px rgba(197, 155, 39, 0.32);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      flex-shrink: 0;
+      margin-top: 12px;
+    }
+
+    .begin-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(197, 155, 39, 0.45);
+    }
+
+    .cover-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 12px;
+    }
+
+    .cover-pill {
+      background: var(--obsidian-card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 20px 22px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover-pill::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: transparent;
+      transition: background 0.18s ease;
+    }
+
+    .cover-pill:hover, .cover-pill.active {
+      border-color: var(--gold-bright);
+      background: var(--obsidian-elevated);
+      transform: translateY(-2px);
+    }
+
+    .cover-pill.active::before {
+      background: var(--gold-bright);
+    }
+
+    .cover-pill .val {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: #FFFFFF;
+      display: block;
+    }
+
+    .cover-pill .lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-top: 6px;
+      display: block;
+    }
+
+    .cover-pill .hint {
+      font-size: 11.5px;
+      color: #94A3B8;
+      margin-top: 4px;
+      display: block;
+    }
+
+    .cover-inspector {
+      background: rgba(19, 26, 38, 0.85);
+      border: 1px solid var(--obsidian-border);
+      border-radius: 12px;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .cover-inspector-text {
+      font-size: 14.5px;
+      color: #E2E8F0;
+      line-height: 1.45;
+    }
+
+    .cover-inspector-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--gold-bright);
+      background: rgba(197, 155, 39, 0.14);
+      padding: 6px 12px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    /* =========================================================
+       SLIDE 2: REVENUE RECONCILIATION WATERFALL
+    ========================================================= */
+    .s2-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 24px;
+      flex: 1;
+      margin: 18px 0 14px 0;
+    }
+
+    .card-box {
+      background: var(--card-white);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 22px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 20px rgba(19, 24, 34, 0.035);
+    }
+
+    .card-subhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--slate);
+    }
+
+    .wf-bar-group {
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .wf-bar-group:hover rect.wf-rect {
+      filter: brightness(1.08);
+    }
+
+    .inspector-panel {
+      background: var(--card-white);
+      border: 1px solid var(--border-light);
+      border-top: 4px solid var(--emerald);
+      border-radius: 14px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 20px rgba(19, 24, 34, 0.035);
+    }
+
+    .insp-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    .insp-amount {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 10px;
+      line-height: 1.05;
+    }
+
+    .insp-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 8px;
+    }
+
+    .insp-desc {
+      font-size: 13.5px;
+      color: var(--slate);
+      line-height: 1.5;
+      margin-top: 8px;
+    }
+
+    .insp-meta-box {
+      background: var(--alabaster);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .insp-meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+    }
+
+    .insp-meta-row span:first-child {
+      color: var(--slate);
+      font-weight: 600;
+    }
+
+    .insp-meta-row span:last-child {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* =========================================================
+       SLIDE 3: MONTHLY TRAJECTORY & SEASONALITY
+    ========================================================= */
+    .s3-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 16px 0 14px 0;
+    }
+
+    .s3-callout-row {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    .month-inspector {
+      background: var(--obsidian);
+      color: #F8FAFC;
+      border-radius: 12px;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      border: 1px solid var(--obsidian-border);
+    }
+
+    .mi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold-bright);
+    }
+
+    .mi-main {
+      font-size: 16px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-top: 2px;
+    }
+
+    .mi-stats {
+      display: flex;
+      gap: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      color: #CBD5E1;
+    }
+
+    .stat-pill-card {
+      background: var(--card-white);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .spc-left .t {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--slate);
+    }
+
+    .spc-left .d {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .spc-val {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--emerald);
+      white-space: nowrap;
+    }
+
+    /* =========================================================
+       SLIDE 4: TOP E-COMMERCE HERO SKUS
+    ========================================================= */
+    .s4-grid {
+      display: grid;
+      grid-template-columns: 1.82fr 1fr;
+      gap: 22px;
+      flex: 1;
+      margin: 16px 0 14px 0;
+    }
+
+    .sku-table-card {
+      background: var(--card-white);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 16px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 20px rgba(19, 24, 34, 0.035);
+    }
+
+    .sku-row {
+      display: grid;
+      grid-template-columns: 32px 62px 1fr 150px 135px;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.14s ease;
+    }
+
+    .sku-row:hover {
+      background: #F6F4EF;
+    }
+
+    .sku-row.selected {
+      background: var(--gold-soft);
+      border-color: rgba(197, 155, 39, 0.42);
+    }
+
+    .sku-row.outlier {
+      background: var(--crimson-soft);
+      border-color: rgba(184, 58, 58, 0.35);
+    }
+
+    .sku-rank {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-muted);
+    }
+
+    .sku-row.top-rank .sku-rank {
+      color: var(--gold);
+    }
+
+    .sku-code-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate);
+      background: #F0EDE6;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-align: center;
+    }
+
+    .sku-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sku-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #EFECE5;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .sku-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--emerald);
+      transition: width 0.3s ease;
+    }
+
+    .sku-row.top-rank .sku-bar-fill {
+      background: linear-gradient(90deg, var(--gold) 0%, var(--gold-bright) 100%);
+    }
+
+    .sku-row.outlier .sku-bar-fill {
+      background: var(--crimson);
+    }
+
+    .sku-rev {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: right;
+    }
+
+    .sku-detail-card {
+      background: var(--obsidian);
+      color: #F8FAFC;
+      border: 1px solid var(--obsidian-border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 12px 32px rgba(11, 15, 23, 0.16);
+    }
+
+    .sku-detail-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      background: rgba(197, 155, 39, 0.15);
+      padding: 4px 10px;
+      border-radius: 6px;
+      align-self: flex-start;
+    }
+
+    .sku-detail-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.22;
+      margin-top: 10px;
+    }
+
+    .sku-stat-triplet {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .triplet-item .v {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .triplet-item .k {
+      font-size: 10.5px;
+      color: #94A3B8;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .season-mix-box {
+      margin-top: 14px;
+    }
+
+    .season-mix-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: #CBD5E1;
+      margin-bottom: 6px;
+    }
+
+    .stacked-bar {
+      width: 100%;
+      height: 14px;
+      border-radius: 7px;
+      overflow: hidden;
+      display: flex;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .seg-q1 { background: var(--sapphire); height: 100%; transition: width 0.25s ease; }
+    .seg-q2 { background: var(--emerald); height: 100%; transition: width 0.25s ease; }
+    .seg-q3 { background: var(--gold-bright); height: 100%; transition: width 0.25s ease; }
+
+    .season-legend-mini {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: #94A3B8;
+      margin-top: 6px;
+    }
+
+    .sku-insight-note {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #CBD5E1;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+
+    /* =========================================================
+       SLIDE 5: PRODUCT ARCHETYPES & GEOGRAPHIC CONCENTRATION
+    ========================================================= */
+    .s5-body {
+      flex: 1;
+      margin: 18px 0 14px 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tab-pane {
+      display: none;
+      flex: 1;
+    }
+
+    .tab-pane.active {
+      display: grid;
+    }
+
+    /* Tab 1: Seasonal Mix Matrix */
+    .season-matrix-card {
+      background: var(--card-white);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 20px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 20px rgba(19, 24, 34, 0.035);
+    }
+
+    .mix-row {
+      display: grid;
+      grid-template-columns: 260px 140px 1fr 180px;
+      align-items: center;
+      gap: 16px;
+      padding: 6px 0;
+      border-bottom: 1px solid #F2EFE9;
+    }
+
+    .mix-row:last-child {
+      border-bottom: none;
+    }
+
+    .mix-sku-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .archetype-pill {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 5px;
+      text-align: center;
+    }
+
+    .arch-evergreen { background: var(--emerald-soft); color: var(--emerald); }
+    .arch-spring { background: var(--sapphire-soft); color: var(--sapphire); }
+    .arch-q4 { background: var(--gold-soft); color: #8D6A0E; }
+
+    .mix-stack {
+      height: 18px;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .mix-stack div {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .mix-pcts {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--slate);
+      text-align: right;
+    }
+
+    /* Tab 2: Geographic & Pareto Concentration */
+    .geo-grid {
+      grid-template-columns: 1.45fr 1fr;
+      gap: 24px;
+    }
+
+    .geo-row {
+      display: grid;
+      grid-template-columns: 120px 1fr 165px;
+      align-items: center;
+      gap: 14px;
+      padding: 9px 0;
+      border-bottom: 1px solid #F2EFE9;
+    }
+
+    .geo-row:last-child { border-bottom: none; }
+
+    .pareto-card {
+      background: var(--obsidian);
+      color: #F8FAFC;
+      border: 1px solid var(--obsidian-border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pareto-big {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 52px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1;
+    }
+
+    /* =========================================================
+       SLIDE 6: DATA GOVERNANCE & AUDIT TRAPS
+    ========================================================= */
+    .s6-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 24px;
+      flex: 1;
+      margin: 18px 0 14px 0;
+    }
+
+    .quad-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .risk-tile {
+      background: var(--card-white);
+      border: 1.5px solid var(--border-light);
+      border-radius: 13px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+
+    .risk-tile:hover {
+      border-color: #B8B2A6;
+      transform: translateY(-2px);
+    }
+
+    .risk-tile.active {
+      border-color: var(--crimson);
+      background: #FFFDFC;
+      box-shadow: 0 10px 26px rgba(184, 58, 58, 0.10);
+    }
+
+    .risk-tile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .risk-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 9px;
+      border-radius: 5px;
+      background: var(--crimson-soft);
+      color: var(--crimson);
+    }
+
+    .risk-tag.amber {
+      background: var(--gold-soft);
+      color: #8D6A0E;
+    }
+
+    .risk-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .risk-tile-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 10px;
+    }
+
+    .risk-tile-sub {
+      font-size: 12.5px;
+      color: var(--slate);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .remediation-panel {
+      background: var(--card-white);
+      border: 1px solid var(--border-light);
+      border-top: 4px solid var(--crimson);
+      border-radius: 14px;
+      padding: 24px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 20px rgba(19, 24, 34, 0.035);
+    }
+
+    .rem-box {
+      background: var(--alabaster);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+
+    .rem-box h4 {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--emerald);
+      margin-bottom: 6px;
+    }
+
+    .rem-box p {
+      font-size: 13px;
+      color: var(--ink);
+      line-height: 1.45;
+      font-weight: 600;
+    }
+
+    /* =========================================================
+       SLIDE 7: BOARD RECOMMENDATIONS & ROI SIMULATOR
+    ========================================================= */
+    .s7-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 16px 0 14px 0;
+    }
+
+    .pillars-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .pillar-box {
+      background: var(--obsidian-card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-top: 3px solid var(--gold-bright);
+      border-radius: 12px;
+      padding: 18px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pillar-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .pillar-head {
+      font-size: 16px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-top: 8px;
+      line-height: 1.25;
+    }
+
+    .pillar-text {
+      font-size: 12.5px;
+      color: #CBD5E1;
+      line-height: 1.45;
+      margin-top: 8px;
+    }
+
+    .pillar-kpi {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #34D399;
+    }
+
+    .simulator-card {
+      background: linear-gradient(135deg, #131B29 0%, #192436 100%);
+      border: 1px solid var(--obsidian-border);
+      border-radius: 14px;
+      padding: 18px 26px;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .sim-sliders {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #E2E8F0;
+    }
+
+    .slider-top span.val-tag {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--gold-bright);
+    }
+
+    input[type="range"].exec-slider {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].exec-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      border: 2px solid #0B0F17;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+    }
+
+    .sim-output {
+      background: rgba(11, 15, 23, 0.72);
+      border: 1px solid rgba(197, 155, 39, 0.35);
+      border-radius: 12px;
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .sim-out-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold-bright);
+    }
+
+    .sim-out-big {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 38px;
+      font-weight: 700;
+      color: #34D399;
+      line-height: 1.05;
+      margin-top: 4px;
+    }
+
+    .sim-out-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: #94A3B8;
+      margin-top: 4px;
+    }
+
+    /* =========================================================
+       PRESENTER DOCK & OVERVIEW MODAL
+    ========================================================= */
+    .presenter-dock {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(11, 15, 23, 0.92);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(197, 155, 39, 0.32);
+      border-radius: 999px;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 300;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+    }
+
+    .dock-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #F8FAFC;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dock-btn:hover:not(:disabled) {
+      background: rgba(197, 155, 39, 0.24);
+      color: var(--gold-bright);
+    }
+
+    .dock-btn.active-state {
+      background: var(--gold);
+      color: #0B0F17;
+    }
+
+    .dock-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .dock-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 4px;
+    }
+
+    .dot-btn {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .dot-btn.active {
+      width: 22px;
+      border-radius: 999px;
+      background: var(--gold-bright);
+    }
+
+    .dock-counter {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #E2E8F0;
+      min-width: 48px;
+      text-align: center;
+    }
+
+    .dock-sep {
+      width: 1px;
+      height: 16px;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    /* Slide Overview Modal */
+    .overview-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 8, 13, 0.88);
+      backdrop-filter: blur(10px);
+      z-index: 400;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+    }
+
+    .overview-modal.open {
+      display: flex;
+    }
+
+    .overview-box {
+      background: var(--obsidian-card);
+      border: 1px solid var(--obsidian-border);
+      border-radius: 16px;
+      padding: 28px 32px;
+      max-width: 980px;
+      width: 100%;
+      color: #F8FAFC;
+    }
+
+    .overview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .thumb-card {
+      background: var(--obsidian-elevated);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 14px 16px;
+      text-align: left;
+      cursor: pointer;
+      color: #F8FAFC;
+      transition: all 0.15s ease;
+    }
+
+    .thumb-card:hover, .thumb-card.current {
+      border-color: var(--gold-bright);
+      transform: translateY(-2px);
+    }
+
+    .thumb-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .thumb-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-top: 6px;
+      line-height: 1.3;
+    }
+
+    .thumb-sub {
+      font-size: 11px;
+      color: #94A3B8;
+      margin-top: 4px;
+    }
+
+    /* =========================================================
+       PRINT / EXPORT TO LANDSCAPE PDF
+    ========================================================= */
+    @media print {
+      @page {
+        size: 1280px 720px landscape;
+        margin: 0;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        overflow: visible !important;
+        height: auto !important;
+      }
+
+      .viewport {
+        display: block !important;
+        padding: 0 !important;
+        height: auto !important;
+      }
+
+      .stage-wrapper {
+        transform: none !important;
+        width: 1280px !important;
+        height: auto !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+      }
+
+      .slide {
+        display: flex !important;
+        position: relative !important;
+        page-break-after: always;
+        break-after: page;
+        animation: none !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .presenter-dock, .overview-modal {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="viewport">
+    <div class="stage-wrapper" id="stage">
+
+      <!-- ===============================================================
+           SLIDE 1: COVER (OBSIDIAN BOARDROOM)
+      =============================================================== -->
+      <section class="slide dark-theme active" data-slide="1">
+        <div class="cover-header-row">
+          <div>
+            <div class="eyebrow">Board of Directors Briefing &middot; UK Online Retail Audit</div>
+            <h1 class="cover-title">E-Commerce Revenue &amp; Merchandise Audit: Board Briefing &amp; Product Strategy</h1>
+            <p class="cover-subtitle">Empirical audit of 541,909 transactional records (Dec 1, 2010 – Dec 9, 2011) reconciling ledger anomalies, seasonal demand velocity, and hero SKU economics.</p>
+          </div>
+          <button type="button" class="begin-btn" id="beginBriefingBtn">
+            Begin Briefing &rarr;
+          </button>
+        </div>
+
+        <div class="cover-kpi-grid" id="coverPills">
+          <button type="button" class="cover-pill active" data-kpi="0">
+            <span class="val">541,909</span>
+            <span class="lbl">Line Items Audited</span>
+            <span class="hint">Click to inspect ledger scope</span>
+          </button>
+          <button type="button" class="cover-pill" data-kpi="1">
+            <span class="val">£9.79M</span>
+            <span class="lbl">Clean Net Revenue</span>
+            <span class="hint">Click to inspect reconciliation</span>
+          </button>
+          <button type="button" class="cover-pill" data-kpi="2">
+            <span class="val">4,362</span>
+            <span class="lbl">Tracked Buyers</span>
+            <span class="hint">Click to inspect concentration</span>
+          </button>
+          <button type="button" class="cover-pill" data-kpi="3">
+            <span class="val">38</span>
+            <span class="lbl">Global Markets</span>
+            <span class="hint">Click to inspect export mix</span>
+          </button>
+        </div>
+
+        <div class="cover-inspector">
+          <div class="cover-inspector-text" id="coverInspectorText">
+            <strong>Ledger Scope:</strong> 25,900 unique invoices across 4,070 stock codes. Includes 9,288 cancellation entries (‘C’ prefix) and 5,268 exact duplicate line items requiring hygiene rules prior to BI reporting.
+          </div>
+          <span class="cover-inspector-tag" id="coverInspectorTag">SCOPE: DEC 2010 – DEC 2011</span>
+        </div>
+
+        <div class="slide-footer">
+          <span>Confidential &middot; Executive Board Presentation</span>
+          <span>01 / 07</span>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SLIDE 2: REVENUE RECONCILIATION WATERFALL
+      =============================================================== -->
+      <section class="slide" data-slide="2">
+        <div class="slide-top-bar">
+          <div>
+            <div class="eyebrow">01 &middot; Financial Reconciliation</div>
+            <h2 class="slide-title">Clean Merchandise Revenue Reconciles to £9.79M</h2>
+          </div>
+          <div class="segmented-group" id="wfModeGroup">
+            <button type="button" class="seg-btn active" data-wfmode="clean">Clean Merchandise Waterfall</button>
+            <button type="button" class="seg-btn" data-wfmode="raw">Raw Ledger View (£9.75M)</button>
+          </div>
+        </div>
+
+        <div class="s2-grid">
+          <div class="card-box">
+            <div class="card-subhead">
+              <span id="wfChartCaption">Interactive Reconciliation Bridge (Click Any Bar to Inspect)</span>
+              <span class="mono" style="color:var(--emerald);" id="wfModeBadge">AUDITED NET BASIS</span>
+            </div>
+
+            <svg id="wfSvg" viewBox="0 0 680 310" width="100%" height="305" aria-label="Revenue Reconciliation Waterfall Chart"></svg>
+          </div>
+
+          <div class="inspector-panel" id="wfInspectorCard">
+            <div>
+              <span class="insp-badge" id="wfInspBadge">Audited Baseline</span>
+              <div class="insp-amount" id="wfInspAmount">£9.79M</div>
+              <div class="insp-title" id="wfInspTitle">Clean Net Merchandise Revenue</div>
+              <p class="insp-desc" id="wfInspDesc">
+                True physical product sales after removing £395K in non-merchandise fees (postage, manual adjustments, bad debt) and netting £479K in cancellations and returns.
+              </p>
+            </div>
+
+            <div class="insp-meta-box">
+              <div class="insp-meta-row">
+                <span>Affected Records</span>
+                <span id="wfInspRows">538,448 Merch. Lines</span>
+              </div>
+              <div class="insp-meta-row">
+                <span>Variance vs. Raw Ledger</span>
+                <span id="wfInspVar">+£40,112 (+0.41%)</span>
+              </div>
+              <div class="insp-meta-row">
+                <span>Board Reporting Rule</span>
+                <span id="wfInspRule">Primary KPI Standard</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Click any waterfall bar to inspect audit adjustments &middot; Online Retail Dataset</span>
+          <span>02 / 07</span>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SLIDE 3: MONTHLY TRAJECTORY & SEASONALITY
+      =============================================================== -->
+      <section class="slide" data-slide="3">
+        <div class="slide-top-bar">
+          <div>
+            <div class="eyebrow">02 &middot; Seasonality &amp; Demand Velocity</div>
+            <h2 class="slide-title">Q4 Surge Peaks at £1.43M in November (+136% vs. Q1–Q2)</h2>
+          </div>
+          <div class="segmented-group" id="s3MetricGroup">
+            <button type="button" class="seg-btn active" data-metric="revenue">Net Revenue (£)</button>
+            <button type="button" class="seg-btn" data-metric="invoices">Active Invoices</button>
+            <button type="button" class="seg-btn" data-metric="units">Units Sold</button>
+          </div>
+        </div>
+
+        <div class="s3-wrap">
+          <div class="card-box" style="padding:18px 24px 12px 24px;">
+            <div class="card-subhead">
+              <span id="s3ChartTitle">Monthly Net Merchandise Revenue (£K) &mdash; Hover or Click Any Month</span>
+              <div style="display:flex;gap:14px;font-size:11px;text-transform:none;letter-spacing:0;">
+                <span style="display:flex;align-items:center;gap:5px;"><i style="width:9px;height:9px;border-radius:2px;background:var(--emerald);display:inline-block;"></i>Core Months</span>
+                <span style="display:flex;align-items:center;gap:5px;"><i style="width:9px;height:9px;border-radius:2px;background:var(--gold);display:inline-block;"></i>Q4 Peak (Sep–Nov)</span>
+                <span style="display:flex;align-items:center;gap:5px;"><i style="width:9px;height:9px;border-radius:2px;background:#94A3B8;display:inline-block;"></i>Partial (Dec 1–9)</span>
+              </div>
+            </div>
+
+            <svg id="s3Svg" viewBox="0 0 1120 275" width="100%" height="265" aria-label="Monthly Trajectory Chart"></svg>
+          </div>
+
+          <div class="s3-callout-row">
+            <div class="month-inspector">
+              <div>
+                <div class="mi-label" id="mInspLabel">Selected Period &middot; Q4 Peak</div>
+                <div class="mi-main" id="mInspTitle">November 2011 &mdash; £1,433K Net Revenue</div>
+              </div>
+              <div class="mi-stats" id="mInspStats">
+                <span>3,147 Inv</span>
+                <span>&middot;</span>
+                <span>728k Units</span>
+              </div>
+            </div>
+
+            <div class="stat-pill-card">
+              <div class="spc-left">
+                <div class="t">Sep–Nov Q4 Build</div>
+                <div class="d">35.8% of 12-month sales</div>
+              </div>
+              <div class="spc-val" style="color:var(--gold);">£3.51M</div>
+            </div>
+
+            <div class="stat-pill-card">
+              <div class="spc-left">
+                <div class="t">Right-Censoring Cutoff</div>
+                <div class="d">Dec 2011 covers 9 days only</div>
+              </div>
+              <div class="spc-val" style="color:var(--slate);">£441K*</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Interactive Time Series &middot; Hover or Click Bars for Monthly Telemetry</span>
+          <span>03 / 07</span>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SLIDE 4: TOP E-COMMERCE HERO SKUS
+      =============================================================== -->
+      <section class="slide" data-slide="4">
+        <div class="slide-top-bar">
+          <div>
+            <div class="eyebrow">03 &middot; Hero Merchandise Portfolio</div>
+            <h2 class="slide-title" id="s4Title">Top 8 Clean SKUs Generate £697K in Repeat Retail Sales</h2>
+          </div>
+          <div class="segmented-group" id="s4ViewGroup">
+            <button type="button" class="seg-btn active" data-skuview="clean">Clean Net Revenue (Recommended)</button>
+            <button type="button" class="seg-btn" data-skuview="gross">Unfiltered Gross Revenue (Distorted)</button>
+          </div>
+        </div>
+
+        <div class="s4-grid">
+          <div class="sku-table-card" id="skuListContainer"></div>
+
+          <div class="sku-detail-card">
+            <div>
+              <span class="sku-detail-code" id="skuDetCode">SKU 22423 &middot; RANK #01</span>
+              <h3 class="sku-detail-name" id="skuDetName">REGENCY CAKESTAND 3 TIER</h3>
+
+              <div class="sku-stat-triplet">
+                <div class="triplet-item">
+                  <div class="v" id="skuDetRev">£164,762</div>
+                  <div class="k">Net Rev</div>
+                </div>
+                <div class="triplet-item">
+                  <div class="v" id="skuDetUnits">13,022</div>
+                  <div class="k">Units</div>
+                </div>
+                <div class="triplet-item">
+                  <div class="v" id="skuDetAvg">£13.81</div>
+                  <div class="k">Avg Price</div>
+                </div>
+              </div>
+
+              <div class="season-mix-box">
+                <div class="season-mix-label">
+                  <span>SEASONAL DEMAND SPLIT</span>
+                  <span class="mono" id="skuDetOrders">2,168 Orders</span>
+                </div>
+                <div class="stacked-bar">
+                  <div class="seg-q1" id="skuBarQ1" style="width:31%;"></div>
+                  <div class="seg-q2" id="skuBarQ2" style="width:28%;"></div>
+                  <div class="seg-q3" id="skuBarQ3" style="width:41%;"></div>
+                </div>
+                <div class="season-legend-mini">
+                  <span id="skuLegQ1">Jan–Apr: 31%</span>
+                  <span id="skuLegQ2">May–Aug: 28%</span>
+                  <span id="skuLegQ3">Sep–Dec: 41%</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="sku-insight-note" id="skuDetInsight">
+              Flagship evergreen anchor with balanced year-round demand (41% Q4) and high unit price (£13.81). Appears in 8.4% of all customer invoices.
+            </p>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Click any SKU row to inspect seasonal velocity &middot; Toggle Gross vs. Clean to see bulk reversals</span>
+          <span>04 / 07</span>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SLIDE 5: PRODUCT ARCHETYPES & GEOGRAPHIC CONCENTRATION
+      =============================================================== -->
+      <section class="slide" data-slide="5">
+        <div class="slide-top-bar">
+          <div>
+            <div class="eyebrow">04 &middot; Portfolio &amp; Market Structure</div>
+            <h2 class="slide-title" id="s5Title">Three Distinct Seasonal Archetypes Require Split Inventory Rules</h2>
+          </div>
+          <div class="segmented-group" id="s5TabGroup">
+            <button type="button" class="seg-btn active" data-s5tab="archetypes">Seasonal Demand Archetypes</button>
+            <button type="button" class="seg-btn" data-s5tab="geography">Geographic &amp; B2B Concentration</button>
+          </div>
+        </div>
+
+        <div class="s5-body">
+          <!-- Tab 1: Seasonal Demand Archetypes -->
+          <div class="tab-pane active" id="paneArchetypes">
+            <div class="season-matrix-card">
+              <div class="card-subhead" style="margin-bottom:6px;">
+                <span>Top 8 Hero SKUs &mdash; Revenue Distribution Across 4-Month Windows</span>
+                <div style="display:flex;gap:14px;font-size:11px;text-transform:none;letter-spacing:0;">
+                  <span style="display:flex;align-items:center;gap:5px;"><i style="width:9px;height:9px;border-radius:2px;background:var(--sapphire);display:inline-block;"></i>Jan–Apr</span>
+                  <span style="display:flex;align-items:center;gap:5px;"><i style="width:9px;height:9px;border-radius:2px;background:var(--emerald);display:inline-block;"></i>May–Aug</span>
+                  <span style="display:flex;align-items:center;gap:5px;"><i style="width:9px;height:9px;border-radius:2px;background:var(--gold);display:inline-block;"></i>Sep–Dec (Q4)</span>
+                </div>
+              </div>
+              <div id="seasonMatrixRows"></div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Geographic & B2B Concentration -->
+          <div class="tab-pane geo-grid" id="paneGeography">
+            <div class="card-box">
+              <div class="card-subhead">
+                <span>Top Revenue Markets (Clean Merchandise Basis)</span>
+                <span class="mono" style="color:var(--sapphire);">38 TOTAL COUNTRIES</span>
+              </div>
+              <div id="geoMarketRows"></div>
+            </div>
+
+            <div class="pareto-card">
+              <div>
+                <div class="eyebrow" style="margin-bottom:10px;">Buyer Concentration</div>
+                <div class="pareto-big">60.3%</div>
+                <div style="font-size:17px;font-weight:700;color:#FFFFFF;margin-top:8px;">
+                  of tracked spend (£5.00M) comes from the Top 10% (437 buyers)
+                </div>
+              </div>
+
+              <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;justify-content:space-between;font-size:12.5px;">
+                  <span style="color:#94A3B8;">Netherlands (9 Buyers)</span>
+                  <span class="mono" style="color:var(--gold-bright);font-weight:700;">£31.5K / buyer</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:12.5px;">
+                  <span style="color:#94A3B8;">EIRE / Ireland (3 Buyers)</span>
+                  <span class="mono" style="color:var(--gold-bright);font-weight:700;">£86.7K / buyer</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:12.5px;">
+                  <span style="color:#94A3B8;">UK Core (3,940 Buyers)</span>
+                  <span class="mono" style="color:#34D399;font-weight:700;">£1.71K / buyer</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Switch tabs above to compare Seasonal SKU Windows vs. Export Wholesale Hubs</span>
+          <span>05 / 07</span>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SLIDE 6: DATA GOVERNANCE & AUDIT TRAPS
+      =============================================================== -->
+      <section class="slide" data-slide="6">
+        <div class="slide-top-bar">
+          <div>
+            <div class="eyebrow">05 &middot; Data Governance &amp; Controls</div>
+            <h2 class="slide-title">Four Structural Audit Traps Require ERP Remediation</h2>
+          </div>
+          <span class="mono" style="font-size:11.5px;font-weight:700;color:var(--crimson);background:var(--crimson-soft);padding:7px 12px;border-radius:8px;">
+            CLICK QUADRANT FOR REMEDIATION RULE
+          </span>
+        </div>
+
+        <div class="s6-grid">
+          <div class="quad-grid" id="riskQuadGrid">
+            <button type="button" class="risk-tile active" data-risk="0">
+              <div class="risk-tile-top">
+                <span class="risk-tag">Identity Blind Spot</span>
+                <span class="risk-num">24.9%</span>
+              </div>
+              <div>
+                <div class="risk-tile-title">Missing CustomerIDs (135,080 Rows)</div>
+                <div class="risk-tile-sub">26.96% missing in UK vs. only 3.19% in international markets.</div>
+              </div>
+            </button>
+
+            <button type="button" class="risk-tile" data-risk="1">
+              <div class="risk-tile-top">
+                <span class="risk-tag">Ledger Distortion</span>
+                <span class="risk-num">1,336</span>
+              </div>
+              <div>
+                <div class="risk-tile-title">Unlabelled Negative Qty &amp; Bad Debt</div>
+                <div class="risk-tile-sub">1,336 negative lines lack ‘C’ prefix + £22.1K bad-debt write-offs.</div>
+              </div>
+            </button>
+
+            <button type="button" class="risk-tile" data-risk="2">
+              <div class="risk-tile-top">
+                <span class="risk-tag amber">Catalog Drift</span>
+                <span class="risk-num">650 SKUs</span>
+              </div>
+              <div>
+                <div class="risk-tile-title">Description Conflicts &amp; Service Codes</div>
+                <div class="risk-tile-sub">650 SKUs have multiple names; POST, DOT &amp; M mixed into product codes.</div>
+              </div>
+            </button>
+
+            <button type="button" class="risk-tile" data-risk="3">
+              <div class="risk-tile-top">
+                <span class="risk-tag amber">Temporal &amp; Duplication</span>
+                <span class="risk-num">5,268</span>
+              </div>
+              <div>
+                <div class="risk-tile-title">Exact Duplicates &amp; Dec 9 Censoring</div>
+                <div class="risk-tile-sub">5,268 exact duplicate lines plus incomplete Dec 2011 window.</div>
+              </div>
+            </button>
+          </div>
+
+          <div class="remediation-panel">
+            <div>
+              <span class="insp-badge" style="background:var(--crimson-soft);color:var(--crimson);" id="riskDetTag">TRAP 01 &middot; SELECTION BIAS</span>
+              <div class="insp-title" style="font-size:20px;margin-top:12px;" id="riskDetTitle">24.9% Missing CustomerIDs (UK Checkout Gap)</div>
+              <p class="insp-desc" id="riskDetImpact">
+                Dropping null CustomerID rows removes 26.96% of UK transactions while keeping 96.81% of international rows—severely biasing churn, LTV, and retention models toward overseas wholesale accounts.
+              </p>
+            </div>
+
+            <div class="rem-box">
+              <h4>Mandatory Governance Rule</h4>
+              <p id="riskDetRule">
+                Enforce account/session ID capture at UK checkout; partition BI reporting into Tracked Account KPIs (CLV/RFM) vs. Total Ledger Merchandise KPIs.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Audit Risk Register &middot; Click Any Quadrant to Inspect Governance Policy</span>
+          <span>06 / 07</span>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SLIDE 7: BOARD RECOMMENDATIONS & INTERACTIVE ROI SIMULATOR
+      =============================================================== -->
+      <section class="slide dark-theme" data-slide="7">
+        <div class="slide-top-bar">
+          <div>
+            <div class="eyebrow">06 &middot; Strategic Action Plan &amp; Financial Upside</div>
+            <h2 class="slide-title">Board Recommendations &amp; Revenue Impact Simulator</h2>
+          </div>
+          <span class="mono" style="font-size:11.5px;color:var(--gold-bright);background:rgba(197,155,39,0.14);padding:7px 12px;border-radius:8px;">
+            FY2027 EXECUTION ROADMAP
+          </span>
+        </div>
+
+        <div class="s7-body">
+          <div class="pillars-row">
+            <div class="pillar-box">
+              <div>
+                <div class="pillar-num">PILLAR 01</div>
+                <div class="pillar-head">Hero SKU Bundling &amp; Margin Protection</div>
+                <p class="pillar-text">Bundle top evergreen anchors (Regency Cakestand, T-Light Holders, Retrospot Bags) with high-margin accessories across 2,100+ recurring baskets.</p>
+              </div>
+              <div class="pillar-kpi">BASE: £697K TOP-8 CORE</div>
+            </div>
+
+            <div class="pillar-box">
+              <div>
+                <div class="pillar-num">PILLAR 02</div>
+                <div class="pillar-head">60-Day Forward Seasonal Staging</div>
+                <p class="pillar-text">Advance procurement 60 days ahead of peak for Q4 rockets (Paper Chain Kit 95% Q4, Rabbit Light 85% Q4) and spring bunting (57% May–Aug).</p>
+              </div>
+              <div class="pillar-kpi">TARGET: ZERO Q4 STOCKOUTS</div>
+            </div>
+
+            <div class="pillar-box">
+              <div>
+                <div class="pillar-num">PILLAR 03</div>
+                <div class="pillar-head">VIP Account Program for Top 437 Buyers</div>
+                <p class="pillar-text">Assign dedicated B2B account tiers to the top 10% buyers generating £5.00M (60.3%), prioritizing NL, EIRE, and DE wholesale hubs.</p>
+              </div>
+              <div class="pillar-kpi">BASE: £5.00M VIP COHORT</div>
+            </div>
+
+            <div class="pillar-box">
+              <div>
+                <div class="pillar-num">PILLAR 04</div>
+                <div class="pillar-head">ERP / POS Data Governance Controls</div>
+                <p class="pillar-text">Mandate UK CustomerID capture, link cancellation ‘C’ invoices to parent orders, and isolate POST/DOT/M fees from merchandise P&amp;L.</p>
+              </div>
+              <div class="pillar-kpi">TARGET: 100% AUDIT-READY BI</div>
+            </div>
+          </div>
+
+          <!-- Interactive Board Impact Simulator -->
+          <div class="simulator-card">
+            <div class="sim-sliders">
+              <div class="slider-row">
+                <div class="slider-top">
+                  <span>1. Hero Basket &amp; Top-SKU Cross-Sell Lift (on £3.50M Core Merchandise)</span>
+                  <span class="val-tag" id="heroLiftVal">+8.0%</span>
+                </div>
+                <input type="range" class="exec-slider" id="heroLiftSlider" min="0" max="15" step="0.5" value="8">
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-top">
+                  <span>2. Top-437 VIP &amp; Export Wholesale Retention Lift (on £5.00M Cohort)</span>
+                  <span class="val-tag" id="vipLiftVal">+5.0%</span>
+                </div>
+                <input type="range" class="exec-slider" id="vipLiftSlider" min="0" max="10" step="0.5" value="5">
+              </div>
+            </div>
+
+            <div class="sim-output">
+              <div>
+                <div class="sim-out-label">Projected Annual Incremental Revenue</div>
+                <div class="sim-out-big" id="simTotalGain">+£530,000</div>
+                <div class="sim-out-sub" id="simBreakdown">Hero Lift: +£280K &middot; VIP Retention: +£250K &middot; New Run-Rate: £10.32M</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Interactive Board Simulator &middot; Drag Sliders to Model Strategic Impact</span>
+          <span>07 / 07</span>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Floating Presenter Dock -->
+  <nav class="presenter-dock" aria-label="Presentation Controls">
+    <button type="button" class="dock-btn" id="overviewBtn" title="Slide Overview Grid (G)">Grid</button>
+    <div class="dock-sep"></div>
+    <button type="button" class="dock-btn" id="prevBtn" title="Previous Slide (Left Arrow)">&larr; Prev</button>
+    <div class="dock-dots" id="dotsContainer"></div>
+    <span class="dock-counter" id="slideCounter">01 / 07</span>
+    <button type="button" class="dock-btn" id="nextBtn" title="Next Slide (Right Arrow)">Next &rarr;</button>
+    <div class="dock-sep"></div>
+    <button type="button" class="dock-btn" id="timerBtn" title="Toggle Presenter Timer">00:00</button>
+    <button type="button" class="dock-btn" id="fsBtn" title="Toggle Fullscreen">Fullscreen</button>
+    <button type="button" class="dock-btn" id="printBtn" title="Export Landscape PDF">PDF / Print</button>
+  </nav>
+
+  <!-- Slide Overview Grid Modal -->
+  <div class="overview-modal" id="overviewModal" role="dialog" aria-modal="true" aria-label="Slide Overview">
+    <div class="overview-box">
+      <div class="overview-header">
+        <div>
+          <div class="eyebrow" style="margin-bottom:2px;">Board Deck Navigator</div>
+          <h3 class="serif" style="font-size:24px;color:#FFFFFF;">Select Slide to Jump</h3>
+        </div>
+        <button type="button" class="dock-btn" id="closeOverviewBtn">Close (Esc)</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      /* ===============================================================
+         1. CORE DECK NAVIGATION, SCALING, TIMER & OVERVIEW MODAL
+      =============================================================== */
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const stage = document.getElementById('stage');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const slideCounter = document.getElementById('slideCounter');
+      const dotsContainer = document.getElementById('dotsContainer');
+      const overviewModal = document.getElementById('overviewModal');
+      const overviewGrid = document.getElementById('overviewGrid');
+      const overviewBtn = document.getElementById('overviewBtn');
+      const closeOverviewBtn = document.getElementById('closeOverviewBtn');
+      const timerBtn = document.getElementById('timerBtn');
+      const fsBtn = document.getElementById('fsBtn');
+      const printBtn = document.getElementById('printBtn');
+
+      const slideMeta = [
+        { num: '01', title: 'Executive Cover', sub: 'Audit Scope & Headline KPIs' },
+        { num: '02', title: 'Revenue Waterfall', sub: '£9.79M Clean Merchandise Bridge' },
+        { num: '03', title: 'Monthly Trajectory', sub: 'Q4 Surge & Nov £1.43M Peak' },
+        { num: '04', title: 'Hero E-Commerce SKUs', sub: 'Clean vs. Unfiltered Rankings' },
+        { num: '05', title: 'Archetypes & Markets', sub: 'Seasonality & B2B Pareto' },
+        { num: '06', title: 'Data Governance Traps', sub: '4 ERP & Audit Controls' },
+        { num: '07', title: 'Board Recommendations', sub: '4 Pillars & ROI Simulator' }
+      ];
+
+      let currentSlide = 0;
+      const totalSlides = slides.length;
+
+      // Build Dots & Overview Thumbnails
+      slideMeta.forEach((meta, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'dot-btn' + (idx === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', `Slide ${idx + 1}: ${meta.title}`);
+        dot.addEventListener('click', () => goToSlide(idx));
+        dotsContainer.appendChild(dot);
+
+        const thumb = document.createElement('button');
+        thumb.type = 'button';
+        thumb.className = 'thumb-card' + (idx === 0 ? ' current' : '');
+        thumb.innerHTML = `
+          <div class="thumb-num">SLIDE ${meta.num}</div>
+          <div class="thumb-title">${meta.title}</div>
+          <div class="thumb-sub">${meta.sub}</div>
+        `;
+        thumb.addEventListener('click', () => {
+          goToSlide(idx);
+          overviewModal.classList.remove('open');
+        });
+        overviewGrid.appendChild(thumb);
+      });
+
+      const dotBtns = Array.from(dotsContainer.querySelectorAll('.dot-btn'));
+      const thumbCards = Array.from(overviewGrid.querySelectorAll('.thumb-card'));
+
+      function fitStage() {
+        const scale = Math.min(
+          (window.innerWidth - 28) / 1280,
+          (window.innerHeight - 68) / 720,
+          1.45
+        );
+        stage.style.transform = `scale(${Math.max(scale, 0.25)})`;
+      }
+
+      function goToSlide(idx) {
+        currentSlide = Math.max(0, Math.min(idx, totalSlides - 1));
+        slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+        dotBtns.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+        thumbCards.forEach((t, i) => t.classList.toggle('current', i === currentSlide));
+        slideCounter.textContent = `${String(currentSlide + 1).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}`;
+        prevBtn.disabled = currentSlide === 0;
+        nextBtn.disabled = currentSlide === totalSlides - 1;
+      }
+
+      prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+      nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+      document.getElementById('beginBriefingBtn').addEventListener('click', () => goToSlide(1));
+
+      overviewBtn.addEventListener('click', () => overviewModal.classList.toggle('open'));
+      closeOverviewBtn.addEventListener('click', () => overviewModal.classList.remove('open'));
+      overviewModal.addEventListener('click', (e) => {
+        if (e.target === overviewModal) overviewModal.classList.remove('open');
+      });
+
+      fsBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      printBtn.addEventListener('click', () => window.print());
+
+      // Presenter Timer
+      let timerInterval = null;
+      let elapsedSeconds = 0;
+      timerBtn.addEventListener('click', () => {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          timerBtn.classList.remove('active-state');
+        } else {
+          timerBtn.classList.add('active-state');
+          timerInterval = setInterval(() => {
+            elapsedSeconds++;
+            const mins = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+            const secs = String(elapsedSeconds % 60).padStart(2, '0');
+            timerBtn.textContent = `${mins}:${secs}`;
+          }, 1000);
+        }
+      });
+
+      // Keyboard Shortcuts
+      document.addEventListener('keydown', (e) => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        if (e.key === 'Escape') {
+          overviewModal.classList.remove('open');
+          return;
+        }
+        if (overviewModal.classList.contains('open')) return;
+
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault();
+          goToSlide(currentSlide + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goToSlide(currentSlide - 1);
+        } else if (e.key === 'Home') {
+          goToSlide(0);
+        } else if (e.key === 'End') {
+          goToSlide(totalSlides - 1);
+        } else if (e.key >= '1' && e.key <= '7') {
+          goToSlide(parseInt(e.key, 10) - 1);
+        } else if (e.key.toLowerCase() === 'g') {
+          overviewModal.classList.toggle('open');
+        }
+      });
+
+      window.addEventListener('resize', fitStage);
+      fitStage();
+
+      /* ===============================================================
+         2. SLIDE 1 INTERACTIVE KPI PILLS
+      =============================================================== */
+      const coverKpiData = [
+        {
+          text: '<strong>Ledger Scope:</strong> 25,900 unique invoices across 4,070 stock codes. Includes 9,288 cancellation entries (‘C’ prefix) and 5,268 exact duplicate line items requiring hygiene rules prior to BI reporting.',
+          tag: 'SCOPE: DEC 2010 – DEC 2011'
+        },
+        {
+          text: '<strong>Revenue Integrity:</strong> Raw ledger totals (£9.75M) obscure £10.67M in gross positive sales offset by -£395K in non-product fees/write-offs and -£479K in merchandise returns—reconciling to £9.79M Clean Net.',
+          tag: 'NET RECONCILED: £9,787,860'
+        },
+        {
+          text: '<strong>Buyer Concentration:</strong> 4,362 identified customer accounts drive £8.29M in tracked spend; the Top 10% (437 VIP/wholesale accounts) generate 60.3% (£5.00M) of all attributed revenue.',
+          tag: 'PARETO TOP 10%: 60.3% SHARE'
+        },
+        {
+          text: '<strong>Geographic Footprint:</strong> United Kingdom accounts for 90.4% (£8.30M) of merchandise revenue, led internationally by wholesale hubs in Netherlands (£283K), EIRE (£260K), Germany (£201K), and France (£182K).',
+          tag: 'UK 90.4% | EXPORT 9.6%'
+        }
+      ];
+
+      const coverPills = Array.from(document.querySelectorAll('#coverPills .cover-pill'));
+      const coverInspectorText = document.getElementById('coverInspectorText');
+      const coverInspectorTag = document.getElementById('coverInspectorTag');
+
+      coverPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const i = parseInt(pill.dataset.kpi, 10);
+          coverPills.forEach((p) => p.classList.remove('active'));
+          pill.classList.add('active');
+          coverInspectorText.innerHTML = coverKpiData[i].text;
+          coverInspectorTag.textContent = coverKpiData[i].tag;
+        });
+      });
+
+      /* ===============================================================
+         3. SLIDE 2 INTERACTIVE WATERFALL CHART
+      =============================================================== */
+      const wfSvg = document.getElementById('wfSvg');
+      const wfSteps = [
+        {
+          id: 'gross',
+          label1: 'Gross Positive',
+          label2: 'Ledger Sales',
+          valLabel: '£10.67M',
+          amount: '£10.67M',
+          badge: 'Unfiltered Positive Base',
+          badgeColor: 'var(--sapphire)',
+          badgeBg: 'var(--sapphire-soft)',
+          title: 'Gross Positive Line-Item Sales',
+          desc: 'Sum of all positive Quantity × positive UnitPrice rows before removing postage/manual fees or netting out customer returns and same-day bulk cancellations.',
+          rows: '530,104 Positive Rows',
+          variance: '+£918,937 vs. Raw',
+          rule: 'Do Not Report Unadjusted',
+          y0: 0,
+          y1: 10.67,
+          color: '#1E4E8C'
+        },
+        {
+          id: 'fees',
+          label1: 'Non-Product',
+          label2: 'Fees & Write-Offs',
+          valLabel: '-£395K',
+          amount: '-£395,210',
+          badge: 'Accounting Exclusion',
+          badgeColor: 'var(--gold)',
+          badgeBg: 'var(--gold-soft)',
+          title: 'Non-Merchandise Codes & Bad Debt',
+          desc: 'Removes shipping charges (POST, DOT), manual fee adjustments (M), bank charges, and £22,124 in bad-debt write-offs (StockCode B) so product margin is unpolluted.',
+          rows: '2,894 Service/Admin Rows',
+          variance: '-3.70% of Gross Base',
+          rule: 'Reclassify Below Gross Margin',
+          y0: 10.275,
+          y1: 10.67,
+          color: '#C59B27'
+        },
+        {
+          id: 'returns',
+          label1: 'Merchandise',
+          label2: 'Returns & Cancels',
+          valLabel: '-£479K',
+          amount: '-£478,615',
+          badge: 'Contra-Revenue Deduction',
+          badgeColor: 'var(--crimson)',
+          badgeBg: 'var(--crimson-soft)',
+          title: 'Cancellations & Merchandise Returns',
+          desc: 'Captures both ‘C’-prefixed credit notes and unlabelled negative quantity returns, including immediate bulk reversals (£168.5K Little Birdie & £77.2K Storage Jar).',
+          rows: '10,188 Return/Cancel Rows',
+          variance: '-4.66% Return Rate',
+          rule: 'Net Against Gross Merch.',
+          y0: 9.79,
+          y1: 10.275,
+          color: '#B83A3A'
+        },
+        {
+          id: 'net',
+          label1: 'Clean Net',
+          label2: 'Merchandise',
+          valLabel: '£9.79M',
+          amount: '£9.79M',
+          badge: 'Audited Baseline',
+          badgeColor: 'var(--emerald)',
+          badgeBg: 'var(--emerald-soft)',
+          title: 'Clean Net Merchandise Revenue',
+          desc: 'True physical product sales after removing £395K in non-merchandise fees (postage, manual adjustments, bad debt) and netting £479K in cancellations and returns.',
+          rows: '538,448 Merch. Lines',
+          variance: '+£40,112 vs. Raw Ledger',
+          rule: 'Primary Board KPI Standard',
+          y0: 0,
+          y1: 9.79,
+          color: '#0D7A5F'
+        }
+      ];
+
+      let wfMode = 'clean';
+      let selectedWfIdx = 3;
+
+      function updateWfInspector(step) {
+        const badge = document.getElementById('wfInspBadge');
+        badge.textContent = step.badge;
+        badge.style.color = step.badgeColor;
+        badge.style.background = step.badgeBg;
+        document.getElementById('wfInspAmount').textContent = step.amount;
+        document.getElementById('wfInspTitle').textContent = step.title;
+        document.getElementById('wfInspDesc').textContent = step.desc;
+        document.getElementById('wfInspRows').textContent = step.rows;
+        document.getElementById('wfInspVar').textContent = step.variance;
+        document.getElementById('wfInspRule').textContent = step.rule;
+        document.getElementById('wfInspectorCard').style.borderTopColor = step.badgeColor;
+      }
+
+      function renderWaterfall() {
+        const baseY = 258;
+        const maxVal = 12; // £12M top scale
+        const plotH = 216; // y=42 to y=258
+        const toY = (val) => baseY - (val / maxVal) * plotH;
+
+        let svgHtml = `
+          <line x1="46" y1="${baseY}" x2="650" y2="${baseY}" stroke="#CBD5E1" stroke-width="1.5"/>
+          <line x1="46" y1="${toY(5)}" x2="650" y2="${toY(5)}" stroke="#ECE8E0" stroke-dasharray="4 4"/>
+          <line x1="46" y1="${toY(10)}" x2="650" y2="${toY(10)}" stroke="#ECE8E0" stroke-dasharray="4 4"/>
+          <text x="38" y="${baseY + 4}" text-anchor="end" font-family="JetBrains Mono" font-size="11" fill="#64748B">£0</text>
+          <text x="38" y="${toY(5) + 4}" text-anchor="end" font-family="JetBrains Mono" font-size="11" fill="#64748B">£5M</text>
+          <text x="38" y="${toY(10) + 4}" text-anchor="end" font-family="JetBrains Mono" font-size="11" fill="#64748B">£10M</text>
+        `;
+
+        if (wfMode === 'raw') {
+          const yTop = toY(9.75);
+          const h = baseY - yTop;
+          svgHtml += `
+            <g class="wf-bar-group">
+              <rect x="240" y="${yTop}" width="180" height="${h}" rx="8" fill="#525B6C"/>
+              <text x="330" y="${yTop - 10}" text-anchor="middle" font-family="JetBrains Mono" font-size="15" font-weight="700" fill="#131822">£9.75M</text>
+              <text x="330" y="${baseY + 20}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#131822">Unfiltered Raw Ledger Total</text>
+              <text x="330" y="${baseY + 36}" text-anchor="middle" font-size="11" font-weight="600" fill="#64748B">541,909 Mixed Rows (Includes Postage, Bad Debt &amp; Unmatched Returns)</text>
+            </g>
+          `;
+          updateWfInspector({
+            badge: 'Raw Ledger Snapshot',
+            badgeColor: '#525B6C',
+            badgeBg: '#ECE9E2',
+            amount: '£9.75M',
+            title: 'Unfiltered Raw CSV Sum (£9,747,748)',
+            desc: 'Naive sum of Quantity × UnitPrice across all 541,909 rows. Conflates physical product revenue with shipping fees, manual write-offs, and unlinked cancellations.',
+            rows: '541,909 Raw Rows',
+            variance: '-£40,112 vs. Clean Net',
+            rule: 'Switch to Waterfall for Audit'
+          });
+        } else {
+          const xs = [78, 224, 370, 516];
+          const barW = 104;
+
+          wfSteps.forEach((st, idx) => {
+            const topY = toY(st.y1);
+            const botY = toY(st.y0);
+            const rawH = botY - topY;
+            const drawH = Math.max(rawH, 16); // Ensure small negative step is crisply clickable
+            const isSel = idx === selectedWfIdx;
+
+            if (idx < wfSteps.length - 1) {
+              const connY = idx === 0 ? toY(st.y1) : toY(st.y0);
+              svgHtml += `<line x1="${xs[idx] + barW}" y1="${connY}" x2="${xs[idx + 1]}" y2="${connY}" stroke="#94A3B8" stroke-dasharray="3 3"/>`;
+            }
+
+            svgHtml += `
+              <g class="wf-bar-group" data-wfidx="${idx}">
+                ${isSel ? `<rect x="${xs[idx] - 5}" y="${topY - 5}" width="${barW + 10}" height="${drawH + 10}" rx="10" fill="none" stroke="${st.color}" stroke-width="2" stroke-dasharray="4 2"/>` : ''}
+                <rect class="wf-rect" x="${xs[idx]}" y="${topY}" width="${barW}" height="${drawH}" rx="6" fill="${st.color}"/>
+                <text x="${xs[idx] + barW / 2}" y="${topY - 10}" text-anchor="middle" font-family="JetBrains Mono" font-size="13.5" font-weight="700" fill="${st.color}">${st.valLabel}</text>
+                <text x="${xs[idx] + barW / 2}" y="${baseY + 20}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#131822">${st.label1}</text>
+                <text x="${xs[idx] + barW / 2}" y="${baseY + 35}" text-anchor="middle" font-size="11" font-weight="600" fill="#64748B">${st.label2}</text>
+              </g>
+            `;
+          });
+          updateWfInspector(wfSteps[selectedWfIdx]);
+        }
+
+        wfSvg.innerHTML = svgHtml;
+        wfSvg.querySelectorAll('[data-wfidx]').forEach((el) => {
+          el.addEventListener('click', () => {
+            selectedWfIdx = parseInt(el.getAttribute('data-wfidx'), 10);
+            renderWaterfall();
+          });
+        });
+      }
+
+      document.querySelectorAll('#wfModeGroup .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#wfModeGroup .seg-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          wfMode = btn.dataset.wfmode;
+          document.getElementById('wfModeBadge').textContent = wfMode === 'clean' ? 'AUDITED NET BASIS' : 'RAW UNFILTERED BASIS';
+          renderWaterfall();
+        });
+      });
+
+      renderWaterfall();
+
+      /* ===============================================================
+         4. SLIDE 3 INTERACTIVE MONTHLY TRAJECTORY
+      =============================================================== */
+      const monthlyData = [
+        { m: "Dec '10", full: 'December 2010', revenue: 760, invoices: 1712, units: 342, tag: 'Baseline Year-End' },
+        { m: 'Jan', full: 'January 2011', revenue: 580, invoices: 1295, units: 349, tag: 'Post-Holiday Reset' },
+        { m: 'Feb', full: 'February 2011', revenue: 501, invoices: 1284, units: 278, tag: 'Annual Trough' },
+        { m: 'Mar', full: 'March 2011', revenue: 681, invoices: 1648, units: 365, tag: 'Spring Rebound' },
+        { m: 'Apr', full: 'April 2011', revenue: 483, invoices: 1412, units: 295, tag: 'Q2 Soft Patch' },
+        { m: 'May', full: 'May 2011', revenue: 732, invoices: 1894, units: 388, tag: 'Summer Event Ramp' },
+        { m: 'Jun', full: 'June 2011', revenue: 725, invoices: 1762, units: 376, tag: 'Steady Mid-Year' },
+        { m: 'Jul', full: 'July 2011', revenue: 678, invoices: 1730, units: 391, tag: 'Mid-Summer' },
+        { m: 'Aug', full: 'August 2011', revenue: 703, invoices: 1588, units: 412, tag: 'Pre-Q4 Wholesale Build' },
+        { m: 'Sep', full: 'September 2011', revenue: 1013, invoices: 2154, units: 562, tag: 'Q4 Surge Begins', isQ4: true },
+        { m: 'Oct', full: 'October 2011', revenue: 1063, invoices: 2436, units: 615, tag: 'Q4 Acceleration', isQ4: true },
+        { m: 'Nov', full: 'November 2011', revenue: 1433, invoices: 3147, units: 728, tag: 'Q4 Peak Month', isQ4: true },
+        { m: "Dec '11*", full: 'December 2011 (Dec 1–9)', revenue: 441, invoices: 948, units: 226, tag: 'Partial Month (9 Days)', partial: true }
+      ];
+
+      let activeMetric = 'revenue';
+      let selectedMonthIdx = 11; // Nov 2011 default
+      const s3Svg = document.getElementById('s3Svg');
+
+      function updateMonthInspector(idx) {
+        const d = monthlyData[idx];
+        document.getElementById('mInspLabel').textContent = `${d.tag}`;
+        document.getElementById('mInspTitle').textContent = `${d.full} — £${d.revenue.toLocaleString()}K Net Revenue`;
+        document.getElementById('mInspStats').innerHTML = `
+          <span>${d.invoices.toLocaleString()} Inv</span>
+          <span>&middot;</span>
+          <span>${d.units}k Units</span>
+        `;
+      }
+
+      function renderMonthlyChart() {
+        const cfg = {
+          revenue: { max: 1600, unitFmt: (v) => (v >= 1000 ? `£${(v / 1000).toFixed(2)}M` : `£${v}k`), axis: ['£0', '£500k', '£1.0M', '£1.5M'], axisVals: [0, 500, 1000, 1500], title: 'Monthly Net Merchandise Revenue (£K) — Hover or Click Any Month' },
+          invoices: { max: 3500, unitFmt: (v) => v.toLocaleString(), axis: ['0', '1,000', '2,000', '3,000'], axisVals: [0, 1000, 2000, 3000], title: 'Monthly Active Customer Invoices — Hover or Click Any Month' },
+          units: { max: 800, unitFmt: (v) => `${v}k`, axis: ['0', '250k', '500k', '750k'], axisVals: [0, 250, 500, 750], title: 'Monthly Net Merchandise Units Sold (Thousands) — Hover or Click Any Month' }
+        }[activeMetric];
+
+        document.getElementById('s3ChartTitle').textContent = cfg.title;
+
+        const baseY = 232;
+        const plotH = 198;
+        const toY = (v) => baseY - (v / cfg.max) * plotH;
+
+        let svg = `<line x1="60" y1="${baseY}" x2="1095" y2="${baseY}" stroke="#CBD5E1" stroke-width="1.5"/>`;
+        cfg.axisVals.forEach((av, i) => {
+          const gy = toY(av);
+          if (i > 0) {
+            svg += `<line x1="60" y1="${gy}" x2="1095" y2="${gy}" stroke="#EFECE6" stroke-dasharray="4 4"/>`;
+          }
+          svg += `<text x="50" y="${gy + 4}" text-anchor="end" font-family="JetBrains Mono" font-size="11" fill="#64748B">${cfg.axis[i]}</text>`;
+        });
+
+        const startX = 78;
+        const stepX = 79;
+        const barW = 48;
+        const linePts = [];
+
+        monthlyData.forEach((d, idx) => {
+          const val = d[activeMetric];
+          const yTop = toY(val);
+          const h = baseY - yTop;
+          const x = startX + idx * stepX;
+          const cx = x + barW / 2;
+          if (!d.partial) linePts.push(`${cx},${yTop}`);
+
+          let fill = '#0D7A5F';
+          if (d.isQ4) fill = '#C59B27';
+          if (d.partial) fill = '#CBD5E1';
+
+          const isSel = idx === selectedMonthIdx;
+
+          svg += `
+            <g style="cursor:pointer;" data-midx="${idx}">
+              ${isSel ? `<rect x="${x - 4}" y="${yTop - 4}" width="${barW + 8}" height="${h + 8}" rx="8" fill="none" stroke="#131822" stroke-width="2"/>` : ''}
+              <rect x="${x}" y="${yTop}" width="${barW}" height="${h}" rx="5" fill="${fill}" ${d.partial ? 'stroke="#64748B" stroke-dasharray="4 3"' : ''}/>
+              <text x="${cx}" y="${yTop - 8}" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="${d.isQ4 ? '#8D6A0E' : '#131822'}">${cfg.unitFmt(val)}</text>
+              <text x="${cx}" y="${baseY + 19}" text-anchor="middle" font-size="11.5" font-weight="${isSel || d.isQ4 ? '800' : '600'}" fill="${isSel ? '#131822' : '#525B6C'}">${d.m}</text>
+            </g>
+          `;
+        });
+
+        svg += `<polyline fill="none" stroke="#131822" stroke-width="2" stroke-opacity="0.28" points="${linePts.join(' ')}"/>`;
+        s3Svg.innerHTML = svg;
+
+        s3Svg.querySelectorAll('[data-midx]').forEach((el) => {
+          const idx = parseInt(el.getAttribute('data-midx'), 10);
+          el.addEventListener('mouseenter', () => updateMonthInspector(idx));
+          el.addEventListener('click', () => {
+            selectedMonthIdx = idx;
+            renderMonthlyChart();
+            updateMonthInspector(idx);
+          });
+        });
+
+        updateMonthInspector(selectedMonthIdx);
+      }
+
+      document.querySelectorAll('#s3MetricGroup .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#s3MetricGroup .seg-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeMetric = btn.dataset.metric;
+          renderMonthlyChart();
+        });
+      });
+
+      renderMonthlyChart();
+
+      /* ===============================================================
+         5. SLIDE 4 INTERACTIVE HERO SKU LEADERBOARD
+      =============================================================== */
+      const cleanSkus = [
+        { rank: '01', code: '22423', name: 'REGENCY CAKESTAND 3 TIER', rev: 164762, revStr: '£164,762', units: '13,022', orders: '2,168', avg: '£13.81', q1: 31, q2: 28, q3: 41, insight: 'Flagship evergreen anchor with balanced year-round demand (41% Q4) and high unit price (£13.81). Appears in 8.4% of all customer invoices.' },
+        { rank: '02', code: '47566', name: 'PARTY BUNTING', rev: 98303, revStr: '£98,303', units: '18,018', orders: '1,705', avg: '£5.78', q1: 26.5, q2: 56.8, q3: 16.7, insight: 'Spring/Summer event leader generating 83.3% of annual sales between January and August ahead of outdoor entertaining and wedding season.' },
+        { rank: '03', code: '85123A', name: 'WHITE HANGING HEART T-LIGHT HOLDER', rev: 97895, revStr: '£97,895', units: '35,082', orders: '2,240', avg: '£3.11', q1: 33, q2: 29, q3: 38, insight: 'Highest invoice frequency in the entire catalog (2,240 orders). Core basket-builder ideal for checkout cross-sell bundles.' },
+        { rank: '04', code: '85099B', name: 'JUMBO BAG RED RETROSPOT', rev: 92356, revStr: '£92,356', units: '47,359', orders: '2,132', avg: '£2.47', q1: 29, q2: 32, q3: 39, insight: 'Highest unit volume among clean retail winners (47,359 units). Strong wholesale repeat velocity across both UK and EU buyers.' },
+        { rank: '05', code: '23084', name: 'RABBIT NIGHT LIGHT', rev: 66757, revStr: '£66,757', units: '30,680', orders: '1,009', avg: '£2.38', q1: 3.1, q2: 11.5, q3: 85.4, insight: 'High-velocity Q4 gifting rocket: 85.4% of revenue occurs in Sep–Dec. Requires 60-day advance inventory staging to prevent Nov stockouts.' },
+        { rank: '06', code: '22086', name: "PAPER CHAIN KIT 50'S CHRISTMAS", rev: 63792, revStr: '£63,792', units: '18,902', orders: '1,170', avg: '£3.35', q1: 1.8, q2: 3.5, q3: 94.7, insight: 'Pure seasonal spike (94.7% Sep–Dec). Drives massive Q4 basket expansion when paired with holiday lighting and gift wrap.' },
+        { rank: '07', code: '84879', name: 'ASSORTED COLOUR BIRD ORNAMENT', rev: 58960, revStr: '£58,960', units: '36,381', orders: '1,467', avg: '£1.72', q1: 28, q2: 31, q3: 41, insight: 'High-margin decorative staple (36,381 units across 1,467 orders) with strong multi-pack wholesale replenishment.' },
+        { rank: '08', code: '79321', name: 'CHILLI LIGHTS', rev: 53768, revStr: '£53,768', units: '10,226', orders: '667', avg: '£6.77', q1: 22, q2: 19, q3: 59, insight: 'Strong autumn/winter ambient lighting performer (59% Sep–Dec) with healthy £6.77 average realized unit price.' }
+      ];
+
+      const grossDistortedSkus = [
+        { rank: '01', code: '23843', name: 'PAPER CRAFT , LITTLE BIRDIE [REVERSED]', rev: 168470, revStr: '£168,470', units: '80,995', orders: '1', avg: '£2.08', q1: 0, q2: 0, q3: 100, outlier: true, insight: 'AUDIT TRAP: Single order (#581483) for +80,995 units on Dec 9, 2011 at 09:15 was 100% cancelled (#C581484) 12 minutes later at 09:27. True net sales: £0.' },
+        { rank: '02', code: '22423', name: 'REGENCY CAKESTAND 3 TIER', rev: 164762, revStr: '£164,762', units: '13,022', orders: '2,168', avg: '£13.81', q1: 31, q2: 28, q3: 41, insight: 'True #1 product once the fake Paper Craft bulk order is netted out. Generates £164.8K across 2,168 legitimate orders.' },
+        { rank: '03', code: '85123A', name: 'WHITE HANGING HEART T-LIGHT HOLDER', rev: 100603, revStr: '£100,603', units: '36,782', orders: '2,260', avg: '£3.11', q1: 33, q2: 29, q3: 38, insight: 'Unfiltered gross overstates revenue by £2,708 due to un-netted customer returns.' },
+        { rank: '04', code: '47566', name: 'PARTY BUNTING', rev: 99504, revStr: '£99,504', units: '18,295', orders: '1,720', avg: '£5.78', q1: 26.5, q2: 56.8, q3: 16.7, insight: 'Spring/Summer event leader; gross figure includes £1,201 in cancelled orders.' },
+        { rank: '05', code: '85099B', name: 'JUMBO BAG RED RETROSPOT', rev: 94340, revStr: '£94,340', units: '48,474', orders: '2,159', avg: '£2.47', q1: 29, q2: 32, q3: 39, insight: 'High-volume evergreen carrier bag; gross figure includes £1,984 in returns.' },
+        { rank: '06', code: '23166', name: 'MEDIUM CERAMIC TOP STORAGE JAR [REVERSED]', rev: 81700, revStr: '£81,700', units: '78,033', orders: '250', avg: '£1.04', q1: 94, q2: 3, q3: 3, outlier: true, insight: 'AUDIT TRAP: Includes +74,215 units (£77,183) on Jan 18, 2011 at 10:01 that were cancelled 16 minutes later at 10:17. True net revenue is only £4,517.' },
+        { rank: '07', code: '23084', name: 'RABBIT NIGHT LIGHT', rev: 66964, revStr: '£66,964', units: '30,788', orders: '1,015', avg: '£2.38', q1: 3.1, q2: 11.5, q3: 85.4, insight: 'Q4 gifting surge item (85.4% Sep–Dec).' },
+        { rank: '08', code: '22086', name: "PAPER CHAIN KIT 50'S CHRISTMAS", rev: 64952, revStr: '£64,952', units: '19,355', orders: '1,185', avg: '£3.35', q1: 1.8, q2: 3.5, q3: 94.7, insight: 'Holiday seasonal spike (94.7% Sep–Dec).' }
+      ];
+
+      let skuView = 'clean';
+      let selectedSkuIdx = 0;
+
+      function updateSkuInspector(item) {
+        document.getElementById('skuDetCode').textContent = `SKU ${item.code} · RANK #${item.rank}`;
+        document.getElementById('skuDetName').textContent = item.name;
+        document.getElementById('skuDetRev').textContent = item.revStr;
+        document.getElementById('skuDetUnits').textContent = item.units;
+        document.getElementById('skuDetAvg').textContent = item.avg;
+        document.getElementById('skuDetOrders').textContent = `${item.orders} Orders`;
+        document.getElementById('skuBarQ1').style.width = `${item.q1}%`;
+        document.getElementById('skuBarQ2').style.width = `${item.q2}%`;
+        document.getElementById('skuBarQ3').style.width = `${item.q3}%`;
+        document.getElementById('skuLegQ1').textContent = `Jan–Apr: ${item.q1}%`;
+        document.getElementById('skuLegQ2').textContent = `May–Aug: ${item.q2}%`;
+        document.getElementById('skuLegQ3').textContent = `Sep–Dec: ${item.q3}%`;
+        document.getElementById('skuDetInsight').textContent = item.insight;
+      }
+
+      function renderSkuTable() {
+        const list = skuView === 'clean' ? cleanSkus : grossDistortedSkus;
+        const maxRev = list[0].rev;
+        const container = document.getElementById('skuListContainer');
+
+        document.getElementById('s4Title').textContent =
+          skuView === 'clean'
+            ? 'Top 8 Clean SKUs Generate £697K in Repeat Retail Sales'
+            : 'Unfiltered Gross Rankings Are Distorted by Two Reversed Bulk Orders';
+
+        container.innerHTML = list
+          .map((item, idx) => {
+            const pct = Math.round((item.rev / maxRev) * 100);
+            const classes = [
+              'sku-row',
+              idx === 0 && !item.outlier ? 'top-rank' : '',
+              item.outlier ? 'outlier' : '',
+              idx === selectedSkuIdx ? 'selected' : ''
+            ]
+              .filter(Boolean)
+              .join(' ');
+
+            return `
+              <div class="${classes}" data-skuidx="${idx}">
+                <span class="sku-rank">#${item.rank}</span>
+                <span class="sku-code-tag">${item.code}</span>
+                <span class="sku-title">${item.name}</span>
+                <div class="sku-bar-bg"><div class="sku-bar-fill" style="width:${pct}%;"></div></div>
+                <span class="sku-rev">${item.revStr}</span>
+              </div>
+            `;
+          })
+          .join('');
+
+        container.querySelectorAll('.sku-row').forEach((row) => {
+          row.addEventListener('click', () => {
+            selectedSkuIdx = parseInt(row.dataset.skuidx, 10);
+            renderSkuTable();
+            updateSkuInspector(list[selectedSkuIdx]);
+          });
+        });
+
+        updateSkuInspector(list[selectedSkuIdx]);
+      }
+
+      document.querySelectorAll('#s4ViewGroup .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#s4ViewGroup .seg-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          skuView = btn.dataset.skuview;
+          selectedSkuIdx = 0;
+          renderSkuTable();
+        });
+      });
+
+      renderSkuTable();
+
+      /* ===============================================================
+         6. SLIDE 5 SEASONAL MATRIX & GEOGRAPHIC CONCENTRATION
+      =============================================================== */
+      const archetypeMap = [
+        { name: 'Regency Cakestand 3 Tier', tag: 'Evergreen Anchor', cls: 'arch-evergreen', q1: 31, q2: 28, q3: 41 },
+        { name: 'White Hanging Heart T-Light', tag: 'Evergreen Anchor', cls: 'arch-evergreen', q1: 33, q2: 29, q3: 38 },
+        { name: 'Jumbo Bag Red Retrospot', tag: 'Evergreen Anchor', cls: 'arch-evergreen', q1: 29, q2: 32, q3: 39 },
+        { name: 'Assorted Colour Bird Ornament', tag: 'Evergreen Anchor', cls: 'arch-evergreen', q1: 28, q2: 31, q3: 41 },
+        { name: 'Party Bunting', tag: 'Spring / Summer', cls: 'arch-spring', q1: 26.5, q2: 56.8, q3: 16.7 },
+        { name: 'Chilli Lights', tag: 'Q4 Gifting Spike', cls: 'arch-q4', q1: 22, q2: 19, q3: 59 },
+        { name: 'Rabbit Night Light', tag: 'Q4 Gifting Spike', cls: 'arch-q4', q1: 3.1, q2: 11.5, q3: 85.4 },
+        { name: "Paper Chain Kit 50's Christmas", tag: 'Q4 Gifting Spike', cls: 'arch-q4', q1: 1.8, q2: 3.5, q3: 94.7 }
+      ];
+
+      document.getElementById('seasonMatrixRows').innerHTML = archetypeMap
+        .map(
+          (r) => `
+          <div class="mix-row">
+            <div class="mix-sku-name">${r.name}</div>
+            <span class="archetype-pill ${r.cls}">${r.tag}</span>
+            <div class="mix-stack">
+              <div style="width:${r.q1}%;background:var(--sapphire);">${r.q1 >= 12 ? r.q1 + '%' : ''}</div>
+              <div style="width:${r.q2}%;background:var(--emerald);">${r.q2 >= 12 ? r.q2 + '%' : ''}</div>
+              <div style="width:${r.q3}%;background:var(--gold);">${r.q3 >= 12 ? r.q3 + '%' : ''}</div>
+            </div>
+            <div class="mix-pcts">${r.q1}% / ${r.q2}% / ${r.q3}%</div>
+          </div>
+        `
+        )
+        .join('');
+
+      const geoMarkets = [
+        { country: 'United Kingdom', rev: '£8.30M', share: '90.4%', pct: 100, color: 'var(--emerald)' },
+        { country: 'Netherlands', rev: '£283K', share: '9 Buyers', pct: 68, color: 'var(--gold)' },
+        { country: 'EIRE (Ireland)', rev: '£260K', share: '3 Buyers', pct: 62, color: 'var(--gold)' },
+        { country: 'Germany', rev: '£201K', share: '94 Buyers', pct: 48, color: 'var(--sapphire)' },
+        { country: 'France', rev: '£182K', share: '87 Buyers', pct: 44, color: 'var(--sapphire)' },
+        { country: 'Australia', rev: '£137K', share: '9 Buyers', pct: 33, color: 'var(--sapphire)' }
+      ];
+
+      document.getElementById('geoMarketRows').innerHTML = geoMarkets
+        .map(
+          (g) => `
+          <div class="geo-row">
+            <div style="font-size:13px;font-weight:700;color:var(--ink);">${g.country}</div>
+            <div class="sku-bar-bg" style="height:12px;"><div class="sku-bar-fill" style="width:${g.pct}%;background:${g.color};"></div></div>
+            <div class="mono" style="font-size:12px;font-weight:700;text-align:right;color:var(--ink);">${g.rev} <span style="color:var(--slate);font-weight:500;">(${g.share})</span></div>
+          </div>
+        `
+        )
+        .join('');
+
+      document.querySelectorAll('#s5TabGroup .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#s5TabGroup .seg-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const tab = btn.dataset.s5tab;
+          document.getElementById('paneArchetypes').classList.toggle('active', tab === 'archetypes');
+          document.getElementById('paneGeography').classList.toggle('active', tab === 'geography');
+          document.getElementById('s5Title').textContent =
+            tab === 'archetypes'
+              ? 'Three Distinct Seasonal Archetypes Require Split Inventory Rules'
+              : '90.4% UK Core Paired With High-Volume EU Wholesale Hubs';
+        });
+      });
+
+      /* ===============================================================
+         7. SLIDE 6 INTERACTIVE RISK QUADRANT
+      =============================================================== */
+      const riskDetails = [
+        {
+          tag: 'TRAP 01 · SELECTION BIAS',
+          title: '24.9% Missing CustomerIDs (UK Checkout Gap)',
+          impact: 'Dropping null CustomerID rows removes 26.96% of UK transactions while keeping 96.81% of international rows—severely biasing churn, LTV, and retention models toward overseas wholesale accounts.',
+          rule: 'Enforce account/session ID capture at UK checkout; partition BI reporting into Tracked Account KPIs (CLV/RFM) vs. Total Ledger Merchandise KPIs.'
+        },
+        {
+          tag: 'TRAP 02 · LEDGER DISTORTION',
+          title: '1,336 Unlabelled Negative Lines & £22.1K Bad Debt',
+          impact: 'Filtering only on InvoiceNo starting with “C” misses 1,336 unattributed negative-quantity adjustments, while filtering only on Quantity > 0 still retains -£22,124 in bad-debt write-offs (UnitPrice < 0).',
+          rule: 'Require dual filter (Quantity > 0 AND UnitPrice > 0) for gross sales, and pair credit notes to parent invoices within a 30-day reversal window.'
+        },
+        {
+          tag: 'TRAP 03 · CATALOG DRIFT',
+          title: '650 StockCode Conflicts & Service Codes (POST, DOT, M)',
+          impact: '650 product codes map to multiple text descriptions (including operational notes like “damaged” or “wet/rusty”), while postage (POST, DOT) and manual fees (M) distort product basket models.',
+          rule: 'Lock a canonical SKU master dimension table in ERP and isolate non-merchandise service codes into a separate logistics/fee ledger.'
+        },
+        {
+          tag: 'TRAP 04 · TEMPORAL CENSORING',
+          title: '5,268 Exact Duplicate Rows & Dec 9 Right-Censoring',
+          impact: '5,268 exact duplicate line items double-count volume if uninspected, while the dataset cutoff on December 9, 2011 makes active Q4 buyers appear churned if December is treated as a full month.',
+          rule: 'Deduplicate accidental double-posts at ingestion and set November 30, 2011 as the formal cutoff date for monthly trend and churn scoring.'
+        }
+      ];
+
+      document.querySelectorAll('#riskQuadGrid .risk-tile').forEach((tile) => {
+        tile.addEventListener('click', () => {
+          const i = parseInt(tile.dataset.risk, 10);
+          document.querySelectorAll('#riskQuadGrid .risk-tile').forEach((t) => t.classList.remove('active'));
+          tile.classList.add('active');
+          document.getElementById('riskDetTag').textContent = riskDetails[i].tag;
+          document.getElementById('riskDetTitle').textContent = riskDetails[i].title;
+          document.getElementById('riskDetImpact').textContent = riskDetails[i].impact;
+          document.getElementById('riskDetRule').textContent = riskDetails[i].rule;
+        });
+      });
+
+      /* ===============================================================
+         8. SLIDE 7 INTERACTIVE BOARD IMPACT SIMULATOR
+      =============================================================== */
+      const heroSlider = document.getElementById('heroLiftSlider');
+      const vipSlider = document.getElementById('vipLiftSlider');
+
+      function updateSimulator() {
+        const heroPct = parseFloat(heroSlider.value);
+        const vipPct = parseFloat(vipSlider.value);
+
+        document.getElementById('heroLiftVal').textContent = `+${heroPct.toFixed(1)}%`;
+        document.getElementById('vipLiftVal').textContent = `+${vipPct.toFixed(1)}%`;
+
+        // Base pools: £3.50M Core Hero/Repeat Merchandise & £5.00M Top-437 VIP Cohort
+        const heroGain = Math.round(3500000 * (heroPct / 100));
+        const vipGain = Math.round(5000000 * (vipPct / 100));
+        const totalGain = heroGain + vipGain;
+        const newRunRate = ((9790000 + totalGain) / 1000000).toFixed(2);
+
+        document.getElementById('simTotalGain').textContent = `+£${totalGain.toLocaleString()}`;
+        document.getElementById('simBreakdown').textContent =
+          `Hero Lift: +£${Math.round(heroGain / 1000)}K · VIP Retention: +£${Math.round(vipGain / 1000)}K · New Run-Rate: £${newRunRate}M`;
+      }
+
+      heroSlider.addEventListener('input', updateSimulator);
+      vipSlider.addEventListener('input', updateSimulator);
+      updateSimulator();
+    })();
+  </script>
+</body>
+</html>
